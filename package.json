@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
    "scripts": {
-     "dev": "next dev",
+    "dev": "next dev",
     "build": "prisma generate && npm install --legacy-peer-deps && next build",
     "postinstall": "prisma generate",
     "start": "node server.js",
