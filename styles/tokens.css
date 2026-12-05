@@ -1,0 +1,67 @@
+/* styles/tokens.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Palet Warna Utama - Premium Automotive */
+  --navy-950: #040914;
+  --navy-900: #071120;
+  --navy-800: #0B1B33;
+  --blue-700: #002B85;
+  --blue-600: #0033A0; /* Yamaha Blue */
+  --blue-500: #0B4FD1; /* Link & Focus Ring */
+  --blue-400: #2E6BFF; /* Grafik / Non-teks */
+  --cyan-400: #00C8FF; /* Highlight < 1% area */
+
+  /* Netral & Permukaan */
+  --ice-50: #F6F8FB;
+  --white: #FFFFFF;
+  --gray-600: #5B6678; /* Kontras > 5.7:1 di atas putih */
+  --gray-400: #8A95A8;
+  --gray-200: #DDE3EC;
+  --gray-100: #EDF1F7;
+
+  /* Semantik */
+  --success: #0E9F6E;
+  --warning: #D97706;
+  --danger: #D92D20;
+
+  /* Motion Tokens */
+  --dur-press: 100ms;
+  --dur-hover: 180ms;
+  --dur-enter: 320ms;
+  --dur-section: 560ms;
+  --dur-hero: 900ms;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--ice-50);
+    color: var(--navy-950);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Numbers are the interface: angka harga/cicilan selalu sejajar */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Focus ring aksesibel WCAG 2.2 AA */
+  *:focus-visible {
+    outline: 2px solid var(--blue-500);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 120ms !important;
+    scroll-behavior: auto !important;
+  }
+}
